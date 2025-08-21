@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almohadas Crisnan - Descansa como te mereces</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+        :root {
+            --azul: #2563eb;
+            --celeste: #38bdf8;
+            --violeta: #7c3aed;
+            --azul-claro: #dbeafe;
+            --violeta-claro: #ede9fe;
+            --texto: #1e293b;
+            --blanco: #ffffff;
+            --verde-whatsapp: #25D366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--azul-claro) 0%, var(--violeta-claro) 100%);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--azul), var(--violeta));
+            color: var(--blanco);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo-text span {
+            color: var(--celeste);
+        }
+        
+        .slogan {
+            font-style: italic;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--blanco);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .shipping-banner {
+            background: linear-gradient(to right, var(--verde-whatsapp), #128C7E);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            border-bottom: 2px solid white;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(37, 99, 235, 0.8), rgba(124, 58, 237, 0.8)), url('https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin: 30px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--celeste), var(--violeta));
+            color: white;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(to right, var(--verde-whatsapp), #128C7E);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 40px 0;
+            color: var(--azul);
+            position: relative;
+            font-size: 2.2rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--celeste), var(--violeta));
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background-color: var(--blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--violeta);
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--azul);
+            font-size: 1.4rem;
+            margin: 10px 0;
+        }
+        
+        .product-description {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .combos {
+            background: linear-gradient(135deg, var(--azul) 0%, var(--violeta) 100%);
+            color: var(--blanco);
+            padding: 50px 0;
+            margin: 50px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .combo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .combo-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .combo-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--celeste);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .combo-img {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .combo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .combo-info {
+            padding: 20px;
+        }
+        
+        .combo-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .new-price {
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: var(--celeste);
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--blanco);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: """;
+            font-size: 5rem;
+            color: var(--celeste);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--violeta);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .testimonial-author i {
+            color: var(--celeste);
+        }
+        
+        .order-form {
+            background-color: var(--blanco);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            margin-bottom: 60px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--azul);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--azul-claro);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--violeta);
+            outline: none;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, var(--azul) 0%, var(--violeta) 100%);
+            color: white;
+            padding: 50px 0;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-card {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--celeste);
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        #map {
+            height: 300px;
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--azul), var(--violeta));
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        
+        .social-links {
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            border-radius: 50%;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--verde-whatsapp);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float-left {
+            left: 30px;
+            right: auto;
+            bottom: 100px;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+        }
+        
+        .scroll-to-top {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--violeta);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 24px;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.5);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .scroll-to-top.visible {
+            opacity: 1;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .whatsapp-float-left {
+                left: 15px;
+                bottom: 90px;
+            }
+            
+            .scroll-to-top {
+                left: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20sus%20productos.%20Me%20gustaría%20saber%20más%20información." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20sus%20productos.%20Me%20gustaría%20saber%20más%20información." class="whatsapp-float whatsapp-float-left" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <div class="shipping-banner">
+        <i class="fas fa-truck"></i> ENVÍO GRATIS EN LIMA POR COMPRAS MAYORES A S/100
+    </div>
+
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div>
+                    <div class="logo-text">Almohadas <span>CRISNAN</span></div>
+                    <div class="slogan">¡Duerme como nunca, vive como siempre soñaste!</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#combos">Combos</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#pedidos">Pedidos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Almohadas CRISNAN - Descansa como te mereces</h1>
+            <p>La mejor calidad a precios increíbles para familias, spas y clínicas en Lima Comas y todo Perú</p>
+            <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20sus%20productos.%20Me%20gustaría%20saber%20más%20información." class="btn btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+            </a>
+        </section>
+
+        <section id="productos">
+            <h2 class="section-title">Nuestras Almohadas</h2>
+            <div class="products">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Almohada Viscoelástica" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Almohada Viscoelástica</h3>
+                        <p class="product-description">Adaptable a la forma de tu cabeza y cuello, ideal para un descanso profundo. Material de alta calidad que ofrece soporte perfecto.</p>
+                        <p class="product-price">S/45.00</p>
+                        <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20la%20Almohada%20Viscoelástica.%20Me%20gustaría%20saber%20más%20información." class="btn" target="_blank">Consultar</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1555041463-a3765ad4c2f0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Almohada Antiestrés" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Almohada Antiestrés</h3>
+                        <p class="product-description">Diseñada para reducir el estrés y la tensión muscular durante el descanso. Suave y confortable para noches reparadoras.</p>
+                        <p class="product-price">S/35.00</p>
+                        <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20la%20Almohada%20Antiestrés.%20Me%20gustaría%20saber%20más%20información." class="btn" target="_blank">Consultar</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Almohada Terapéutica" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Almohada Terapéutica</h3>
+                        <p class="product-description">Especialmente diseñada para problemas cervicales y de columna. Alivia tensiones y mejora la postura al dormir.</p>
+                        <p class="product-price">S/55.00</p>
+                        <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20la%20Almohada%20Terapéutica.%20Me%20gustaría%20saber%20más%20información." class="btn" target="_blank">Consultar</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1571907498061-960944b9db4c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Almohada Infantil" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Almohada Infantil</h3>
+                        <p class="product-description">Suave y hipoalergénica, perfecta para los más pequeños de la casa. Diseños divertidos y materiales seguros para niños.</p>
+                        <p class="product-price">S/25.00</p>
+                        <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20la%20Almohada%20Infantil.%20Me%20gustaría%20saber%20más%20información." class="btn" target="_blank">Consultar</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1540555700478-4be289ec85d0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Almohada Espuma Memory" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Almohada Espuma Memory</h3>
+                        <p class="product-description">Material de alta calidad que se adapta perfectamente a tu fisionomía. Proporciona un soporte óptimo para cabeza y cuello.</p>
+                        <p class="product-price">S/65.00</p>
+                        <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20la%20Almohada%20Espuma%20Memory.%20Me%20gustaría%20saber%20más%20información." class="btn" target="_blank">Consultar</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1597205081176-de8f5c4e7b5a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Almohada Plumas" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Almohada Plumas</h3>
+                        <p class="product-description">Suave y mullida, proporciona una sensación de descanso en las nubes. Perfecta para quienes prefieren almohadas suaves.</p>
+                        <p class="product-price">S/40.00</p>
+                        <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20la%20Almohada%20Plumas.%20Me%20gustaría%20saber%20más%20información." class="btn" target="_blank">Consultar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="combos" class="combos">
+            <div class="container">
+                <h2 class="section-title" style="color: white;">Combos Promocionales</h2>
+                <div class="combo-grid">
+                    <div class="combo-card">
+                        <div class="combo-badge">OFERTA ESPECIAL</div>
+                        <div class="combo-img">
+                            <img src="https://images.unsplash.com/photo-1555041463-a3765ad4c2f0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Combo Familiar" loading="lazy">
+                        </div>
+                        <div class="combo-info">
+                            <h3>Combo Familiar</h3>
+                            <p>2 almohadas viscoelásticas + 2 almohadas infantiles</p>
+                            <div class="combo-price">
+                                <span class="old-price">S/140.00</span>
+                                <span class="new-price">S/115.00</span>
+                            </div>
+                            <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20el%20Combo%20Familiar.%20Me%20gustaría%20saber%20más%20información." class="btn" target="_blank">Consultar</a>
+                        </div>
+                    </div>
+
+                    <div class="combo-card">
+                        <div class="combo-badge">OFERTA ESPECIAL</div>
+                        <div class="combo-img">
+                            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Combo Spa" loading="lazy">
+                        </div>
+                        <div class="combo-info">
+                            <h3>Combo Spa</h3>
+                            <p>3 almohadas antiestrés + 1 almohada terapéutica</p>
+                            <div class="combo-price">
+                                <span class="old-price">S/160.00</span>
+                                <span class="new-price">S/135.00</span>
+                            </div>
+                            <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20el%20Combo%20Spa.%20Me%20gustaría%20saber%20más%20información." class="btn" target="_blank">Consultar</a>
+                        </div>
+                    </div>
+
+                    <div class="combo-card">
+                        <div class="combo-badge">OFERTA ESPECIAL</div>
+                        <div class="combo-img">
+                            <img src="https://images.unsplash.com/photo-1597205081176-de8f5c4e7b5a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Combo Clínica" loading="lazy">
+                        </div>
+                        <div class="combo-info">
+                            <h3>Combo Clínica</h3>
+                            <p>4 almohadas terapéuticas de alta calidad</p>
+                            <div class="combo-price">
+                                <span class="old-price">S/220.00</span>
+                                <span class="new-price">S/195.00</span>
+                            </div>
+                            <a href="https://wa.me/51935486170?text=¡Hola!%20Estoy%20interesado/a%20en%20el%20Combo%20Clínica.%20Me%20gustaría%20saber%20más%20información." class="btn" target="_blank">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonios">
+            <h2 class="section-title">Lo que Dicen Nuestros Clientes</h2>
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Desde que compramos estas almohadas, toda la familia duerme mejor. ¡Son increíbles! El servicio de entrega fue rápido y eficiente. Las recomiendo 100%.</p>
+                    <p class="testimonial-author"><i class="fas fa-user"></i> María López - Ama de casa</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Mis clientes notan la diferencia. Las almohadas antiestrés son las favoritas en mi spa. Calidad premium a precio accesible. Volveré a comprar.</p>
+                    <p class="testimonial-author"><i class="fas fa-user"></i> Carlos Rodríguez - Dueño de spa</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Adquirimos 20 unidades para nuestras instalaciones y la satisfacción de los pacientes ha mejorado notablemente. Excelente relación calidad-precio.</p>
+                    <p class="testimonial-author"><i class="fas fa-user"></i> Clínica San Juan</p>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Por fin encontramos almohadas de calidad a buen precio. El envío fue rápido y el servicio excelente. ¡Recomendados! Definitivamente volveremos a comprar.</p>
+                    <p class="testimonial-author"><i class="fas fa-user"></i> Familia Mendoza</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pedidos">
+            <h2 class="section-title">Realiza tu Pedido</h2>
+            <div class="order-form">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="name">Nombre completo *</label>
+                        <input type="text" id="name" required placeholder="Ingresa tu nombre completo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Teléfono / WhatsApp *</label>
+                        <input type="tel" id="phone" required placeholder="Ingresa tu número de contacto">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="district">Distrito *</label>
+                        <input type="text" id="district" required placeholder="¿En qué distrito te encuentras?">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product">Producto de interés *</label>
+                        <select id="product" required>
+                            <option value="">Selecciona un producto</option>
+                            <option value="Viscoelástica (S/45.00)">Almohada Viscoelástica - S/45.00</option>
+                            <option value="Antiestrés (S/35.00)">Almohada Antiestrés - S/35.00</option>
+                            <option value="Terapéutica (S/55.00)">Almohada Terapéutica - S/55.00</option>
+                            <option value="Infantil (S/25.00)">Almohada Infantil - S/25.00</option>
+                            <option value="Espuma Memory (S/65.00)">Almohada Espuma Memory - S/65.00</option>
+                            <option value="Plumas (S/40.00)">Almohada Plumas - S/40.00</option>
+                            <option value="Combo Familiar (S/115.00)">Combo Familiar - S/115.00</option>
+                            <option value="Combo Spa (S/135.00)">Combo Spa - S/135.00</option>
+                            <option value="Combo Clínica (S/195.00)">Combo Clínica - S/195.00</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">Cantidad *</label>
+                        <input type="number" id="quantity" min="1" value="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje adicional</label>
+                        <textarea id="message" rows="4" placeholder="¿Alguna indicación especial? Dirección de entrega, etc."></textarea>
+                    </div>
+                    
+                    <p><small>* Campos obligatorios</small></p>
+                    
+                    <button type="button" onclick="sendToWhatsApp()" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="contacto" class="contact-info">
+            <h2 class="section-title" style="color: white;">Contáctanos</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Ubicación</h3>
+                    <p>Lima Comas, Perú</p>
+                    <p>Envíos a todo Lima</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                    <h3>Teléfono / WhatsApp</h3>
+                    <p>935 486 170</p>
+                    <p>Contacto: Fernando</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="far fa-clock"></i></div>
+                    <h3>Horario de Atención</h3>
+                    <p>Lunes a Sábados</p>
+                    <p>8:00 am - 8:00 pm</p>
+                </div>
+            </div>
+            
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://wa.me/51935486170" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>Almohadas Crisnan &copy; 2023 - Todos los derechos reservados</p>
+            <p>¡Duerme como nunca, vive como siempre soñaste!</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        // Mapa de ubicación
+        function initMap() {
+            const map = L.map('map').setView([-11.9410, -77.0619], 13);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(map);
+            
+            L.marker([-11.9410, -77.0619])
+                .addTo(map)
+                .bindPopup('Almohadas Crisnan<br>Lima Comas, Perú')
+                .openPopup();
+        }
+        
+        // Inicializar el mapa cuando la página cargue
+        window.onload = initMap;
+        
+        // Función para enviar formulario por WhatsApp
+        function sendToWhatsApp() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const district = document.getElementById('district').value;
+            const product = document.getElementById('product').value;
+            const quantity = document.getElementById('quantity').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !phone || !district || !product) {
+                alert('Por favor, complete todos los campos obligatorios');
+                return;
+            }
+            
+            const text = `¡Hola Almohadas Crisnan! Mi nombre es ${name}. Estoy interesado/a en ${quantity} unidad(es) de ${product}. 
+            Mi número de contacto es: ${phone}
+            Me encuentro en el distrito de: ${district}
+            ${message ? 'Mensaje adicional: ' + message : ''}`;
+            
+            const encodedText = encodeURIComponent(text);
+            window.open(`https://wa.me/51935486170?text=${encodedText}`, '_blank');
+        }
+        
+        // Botón de scroll to top
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
